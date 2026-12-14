@@ -1,0 +1,83 @@
+html:has(.gallery-dialog[open]){overflow:hidden}
+.gallery-dialog{
+  position:fixed;
+  inset:0;
+  margin:0;
+  width:100%;
+  max-width:none;
+  height:100dvh;
+  max-height:none;
+  border:0;
+  color:var(--text);
+  background:#1a1510;
+  padding:0;
+  overscroll-behavior:contain;
+}
+.gallery-dialog::backdrop{background:#18130e}
+.gallery-layout{
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:auto minmax(40px,1fr) auto;
+  min-height:100%;
+  padding:clamp(20px,4.2vw,63px);
+  padding-block:max(clamp(19px,3.15vw,47px),env(safe-area-inset-top)) max(clamp(19px,3.15vw,47px),env(safe-area-inset-bottom));
+}
+.gallery-stage,.gallery-vignette{position:absolute;inset:0 0 auto;height:100%;min-height:0}
+.gallery-stage{
+  z-index:-2;
+  background:#1b160f url("/gallery-preview.webp") center / cover;
+  touch-action:pan-y;
+}
+.gallery-stage .project-art{width:100%;height:100%;min-height:100%;border:0}
+.gallery-stage .art-caption{display:none}
+.gallery-stage .art-canvas{inset:0 3% auto;width:94%;height:min(80dvh,84%);top:0}
+.gallery-stage .art-terminal{top:38%;max-width:420px;width:55%}
+.gallery-vignette{
+  z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(0deg,#171310 0%,#171310b5 16%,transparent 54%),
+    linear-gradient(90deg,#13100dbf 0%,#15110c5c 29%,transparent 53%),
+    linear-gradient(180deg,#13100da6,transparent 23%);
+}
+.gallery-toolbar{display:flex;grid-column:1/-1;grid-row:1;justify-content:space-between;align-items:center;pointer-events:none}
+.gallery-toolbar h2{font:550 11px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;margin:0;display:flex;align-items:center;gap:10px}
+.gallery-toolbar h2 span{height:6px;width:6px;border-radius:50%;background:var(--copper);box-shadow:0 0 16px #e4a271a6}
+.gallery-toolbar .icon-button,.gallery-arrows .icon-button{
+  width:48px;height:48px;background:#1b1611d4;border-color:#a8876c9e;
+  transition:background .2s,color .2s;pointer-events:auto;
+}
+.gallery-toolbar .icon-button:hover,.gallery-arrows .icon-button:hover:enabled{background:var(--copper);color:#201710}
+.gallery-arrows .icon-button:disabled{opacity:.38;cursor:default}
+.gallery-info{grid-column:1;grid-row:3;align-self:end;width:min(475px,100%);pointer-events:none;padding-bottom:3px}
+.gallery-exhibit-copy{animation:gallery-exhibit-in .48s cubic-bezier(.2,.72,.18,1) both}
+@keyframes gallery-exhibit-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.gallery-exhibit-copy>span{color:var(--copper);font:500 10px/1.2 var(--mono);letter-spacing:.13em}
+.gallery-current h3{font:800 clamp(44px,6.6vw,103px)/.85 var(--display);letter-spacing:-.026em;margin:10px 0 10px;text-wrap:balance}
+.gallery-current p{font-size:14px;line-height:1.62;color:#e1d3c4;margin:0 0 16px;max-width:360px}
+.gallery-project{pointer-events:auto}
+.gallery-navigation{grid-column:2;grid-row:3;align-self:end;display:flex;gap:19px;align-items:end;pointer-events:none}
+.gallery-stops{display:grid;gap:2px;text-align:right;pointer-events:auto}
+.gallery-count{font:500 10px/1.2 var(--mono);color:#e2c9b3;letter-spacing:.05em}
+.gallery-progress,.gallery-arrows{display:flex;gap:6px}
+.gallery-progress button{width:24px;min-height:27px;display:grid;align-items:center;border:0;background:transparent}
+.gallery-progress button::after{content:"";height:2px;background:#967b64;width:100%;transition:background .25s}
+.gallery-progress button:is(:hover,[aria-current])::after{background:#ffb17b}
+.gallery-layout>*:not(.gallery-stage,.gallery-vignette){position:relative}
+
+@media(max-width:620px){
+  .gallery-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(170px,1fr) auto auto;gap:12px;padding-inline:17px}
+  .gallery-info{grid-row:3;width:100%;padding:0}
+  .gallery-current h3{font-size:clamp(41px,11vw,58px);margin-block:6px;text-wrap:initial}
+  .gallery-current p{font-size:12px;margin-bottom:10px}
+  .gallery-navigation{grid-column:1;grid-row:4;justify-content:space-between;gap:8px}
+  .gallery-stops{text-align:left}
+  .gallery-toolbar .icon-button,.gallery-arrows .icon-button{width:44px;height:44px}
+  .gallery-project{min-height:39px}
+  .gallery-progress button{width:24px;min-height:34px}
+  .gallery-vignette{
+    background:linear-gradient(0deg,#171310 1%,#171310b0 24%,transparent 61%),
+      linear-gradient(180deg,#13100d96,transparent 25%);
+  }
+}
